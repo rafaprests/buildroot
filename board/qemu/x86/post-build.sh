@@ -9,3 +9,12 @@ if [ -e ${TARGET_DIR}/etc/inittab ]; then
 	sed -i '/GENERIC_SERIAL/a\
 tty1::respawn:/sbin/getty -L  tty1 0 vt100 # QEMU graphical window' ${TARGET_DIR}/etc/inittab
 fi
+
+# Diretório do Buildroot
+BUILDROOT_DIR=$BASE_DIR/..
+
+# Compilador cruzado
+COMPILER=$BUILDROOT_DIR/output/host/bin/i686-buildroot-linux-gnu-gcc
+
+# Compilar a aplicação de teste da syscall
+$COMPILER -o $BUILDROOT_DIR/output/target/bin/printmsg_test $BUILDROOT_DIR/custom-scripts/printmsg_test.c
